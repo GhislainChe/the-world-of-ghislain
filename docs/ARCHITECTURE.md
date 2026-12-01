@@ -1,0 +1,5 @@
+# Architecture
+
+Use a modular monolith. App Router pages and layouts form the public presentation boundary. Keep React Server Components by default; add client components only for browser APIs, local interaction, or state. Feature-specific behavior belongs in `src/features/<feature>` as it becomes real. Shared UI, layout, navigation, motion, and reusable components belong in `src/components`. Interactive world code belongs in `src/experience` and is dynamically loaded only when needed. Server-only use cases and repositories belong in `src/server`; browser-safe validation and utilities belong in `src/lib`. Content and studio administration remain later-stage features.
+
+The initial tree creates only useful app, validation, utility, test, and documentation files. Future directories documented by this convention should be added when implementation needs them, not as empty shells. Future Supabase access must remain server-only and use repositories; never import secrets into client bundles. PostgreSQL migrations, authentication, 3D engines, physics, and administration are out of Stage 1A.

@@ -1,0 +1,7 @@
+# Development guide
+
+Use Node.js 20.9 or newer and pnpm 10.33.0. Install with `pnpm install --frozen-lockfile`; run the local app with `pnpm dev` at http://localhost:3000. `.env.example` documents that no variables are currently needed. Never commit `.env.local`, production secrets, or service keys. Server and public environment schemas are separate in `src/lib/validation/env.ts`.
+
+Use `@/*` for `src` imports. Format with Prettier; lint with ESLint; type-check with `pnpm typecheck`. Vitest and Testing Library cover validation, shared helpers, and rendered UI. Build with `pnpm build` before `pnpm test:e2e`; Playwright serves that production build on port 3100 so the browser checks do not depend on the development server or another app using port 3000. The smoke tests cover route, title, content, local font loading, section themes, viewport overflow, browser errors, and not-found behavior. CI runs these checks without production credentials.
+
+When adding integrations, add only variables required by that feature. Keep private keys server-only and extend validated schemas. Supabase and deployment configuration are future extension points, not current requirements. The current security headers include MIME sniff prevention, referrer policy, frame denial, and a restrictive permissions policy. A production CSP needs a nonce/hash strategy compatible with Next.js and WebGL; design and test it during a dedicated security stage.
