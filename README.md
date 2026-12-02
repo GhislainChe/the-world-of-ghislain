@@ -1,13 +1,24 @@
 # The World of Ghislain
 
-Premium personal portfolio and interactive digital world. Stage 1A establishes its engineering foundation; this temporary page is not the final portfolio.
+A personal digital experience combining storytelling, software engineering, creative work, entrepreneurship, and purposeful interactive technology. The approved wordmark is `ghislain`; the tagline is “I build what people use and feel.” The current homepage is a temporary foundation page, not the final portfolio.
 
-## Start
+## Run locally
 
-Requires Node.js 20.9+ and pnpm 10.33.0. Run `pnpm install`, `pnpm dev`, then open http://localhost:3000. Copy `.env.example` to `.env.local` only if local overrides are needed; Stage 1A has no service credentials.
+Requires Node.js 20.9+ and pnpm 10.33.0.
 
-## Commands
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-`pnpm dev`, `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm typecheck`, `pnpm format`, `pnpm format:check`, `pnpm test`, `pnpm test:watch`, `pnpm test:e2e`, `pnpm check`.
+Open http://localhost:3000. Stage 1B has no external service credentials. `.env.example` documents the current environment requirements.
 
-See [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) and [docs/PROGRESS.md](docs/PROGRESS.md) for the recovery and verification record.
+## Checks
+
+```sh
+pnpm check
+pnpm test:e2e
+pnpm audit
+```
+
+`pnpm check` runs formatting, lint, TypeScript, unit/component tests, and a production build. Run `pnpm test:e2e` after a build; Playwright starts that build on port 3100. See [Development guide](docs/DEVELOPMENT_GUIDE.md), [Architecture](docs/ARCHITECTURE.md), and [Design system](docs/DESIGN_SYSTEM.md).

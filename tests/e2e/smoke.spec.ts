@@ -23,7 +23,11 @@ test("home renders responsively without overflow or browser errors", async ({
   page,
 }, testInfo) => {
   const errors: string[] = [];
+  const fontRequests: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (request) => {
+    if (request.resourceType() === "font") fontRequests.push(request.url());
+  });
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
@@ -44,9 +48,10 @@ test("home renders responsively without overflow or browser errors", async ({
   await page.evaluate(() => document.fonts.ready);
   const fontStatus = await page.evaluate(() => ({
     heading: getComputedStyle(document.querySelector("h1")!).fontFamily,
-    tagline: getComputedStyle(document.querySelector(".tagline")!).fontFamily,
+    tagline: getComputedStyle(document.querySelector(".home-tagline")!)
+      .fontFamily,
     body: getComputedStyle(document.body).fontFamily,
-    mono: getComputedStyle(document.querySelector(".eyebrow")!).fontFamily,
+    mono: getComputedStyle(document.querySelector(".home-eyebrow")!).fontFamily,
     loaded: [...document.fonts].filter((font) => font.status === "loaded")
       .length,
   }));
@@ -55,10 +60,16 @@ test("home renders responsively without overflow or browser errors", async ({
   expect(fontStatus.body).toContain("inter");
   expect(fontStatus.mono).toContain("jetBrainsMono");
   expect(fontStatus.loaded).toBeGreaterThanOrEqual(4);
+  expect(fontRequests).toHaveLength(4);
+  expect(
+    fontRequests.every(
+      (url) => new URL(url).origin === "http://127.0.0.1:3100",
+    ),
+  ).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("desktop.png") });
 
   const themes = await page.evaluate(() => {
-    const section = document.querySelector(".landing-card")!;
+    const section = document.querySelector(".home-card")!;
     section.setAttribute("data-theme", "dark");
     const dark = getComputedStyle(section).backgroundColor;
     section.setAttribute("data-theme", "light");
@@ -68,6 +79,23 @@ test("home renders responsively without overflow or browser errors", async ({
   });
   expect(themes.dark).toBe("rgb(25, 25, 29)");
   expect(themes.light).toBe("rgb(255, 255, 255)");
+  const darkSection = await page.evaluate(() => {
+    const section = document.createElement("section");
+    section.className = "layout-section";
+    section.dataset.theme = "dark";
+    document.body.append(section);
+    const styles = getComputedStyle(section);
+    const result = {
+      background: styles.backgroundColor,
+      foreground: styles.color,
+    };
+    section.remove();
+    return result;
+  });
+  expect(darkSection).toEqual({
+    background: "rgb(11, 11, 15)",
+    foreground: "rgb(245, 243, 238)",
+  });
 
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
@@ -111,6 +139,21 @@ test("home renders responsively without overflow or browser errors", async ({
 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
+    const container = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.className = "layout-container";
+      probe.dataset.width = "wide";
+      document.body.append(probe);
+      const styles = getComputedStyle(probe);
+      const result = {
+        width: probe.getBoundingClientRect().width,
+        gutter: Number.parseFloat(styles.paddingInlineStart),
+      };
+      probe.remove();
+      return result;
+    });
+    expect(container.width).toBeLessThanOrEqual(viewport.width);
+    expect(container.gutter).toBeGreaterThan(0);
     const dimensions = await page.evaluate(() => ({
       viewport: innerWidth,
       document: document.documentElement.scrollWidth,

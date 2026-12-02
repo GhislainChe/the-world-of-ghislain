@@ -1,8 +1,21 @@
-# Stage 1A.1 recovery and verification
+# Project progress
+
+## Current status — Stage 1B
+
+Stage 1B architecture and design system foundations are implemented and verified. The project now has documented module ownership and server/client rules, seven shared UI primitives, semantic design tokens, theme-aware sections, primitive adoption on the temporary homepage and 404 route, `.gitattributes` LF line-ending normalization, `vitest.config.mts` ESM configuration, and a future 3D boundary. No dependency was added, no 3D or backend feature was built, and no Stage 1B commit has been created yet.
+
+- `pnpm check` — passed; formatting, lint, type check, 4 Vitest files / 11 tests, and production build.
+- `pnpm test` — passed; 4 files / 11 tests with zero ESM loader warnings.
+- `pnpm test:e2e` — passed; 2 browser smoke tests across all five viewports (`1440×900`, `1366×768`, `768×1024`, `390×844`, `320×568`).
+- `pnpm audit` — passed; no known vulnerabilities reported.
+- Browser coverage confirms the primitive-backed temporary page, local font behavior, themes, contrast, reduced motion, zero horizontal overflow at five viewport sizes, and 404 keyboard navigation.
+- The worktree contains the current Stage 1B changes. No commit has been created for this stage.
+
+## Stage 1A.1 recovery and verification
 
 ## Current assessment
 
-Stage 1A.1 verification is complete. The repository has a valid frozen lockfile, approved locally hosted fonts, passing project checks, and passing production-browser smoke tests. This completes Stage 1A only; Stage 1B has not started.
+Stage 1A.1 verification completed before the current Stage 1B work. The repository has a valid frozen lockfile, approved locally hosted fonts, passing project checks, and passing production-browser smoke tests.
 
 ## Environment and dependency baseline
 
@@ -30,7 +43,7 @@ Stage 1A.1 verification is complete. The repository has a valid frozen lockfile,
 | `pnpm format:check`                                                       | Pass after formatting                                                                                                    |
 | `pnpm lint`                                                               | Pass, no warnings after cleanup                                                                                          |
 | `pnpm typecheck`                                                          | Pass                                                                                                                     |
-| `pnpm test`                                                               | Pass: 3 files, 4 tests                                                                                                   |
+| `pnpm test`                                                               | Pass: 4 files, 11 tests                                                                                                  |
 | `pnpm build`                                                              | Pass; home and not-found statically generated                                                                            |
 | `pnpm audit`                                                              | Pass; no known vulnerabilities reported                                                                                  |
 | `pnpm test:e2e`                                                           | Pass: 2 browser tests                                                                                                    |

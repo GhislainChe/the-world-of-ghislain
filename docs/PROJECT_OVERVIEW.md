@@ -1,13 +1,15 @@
 # Project overview
 
-## Approved product direction
+## Product direction
 
-The World of Ghislain is a long-term personal digital product combining storytelling, software engineering, creative expression, cinematic experiences, interactive 3D, and entrepreneurship. Wordmark: `ghislain`. Tagline: “I build what people use and feel.” Primary brand color: burgundy `#800020`. Voice is first-person, simple and natural, sometimes playful, never generic or inflated. The visual direction mixes light and dark editorial spaces, premium minimalism, and eventual interactive 3D with authentic photography.
+The World of Ghislain is a personal digital experience combining storytelling, software engineering, creative expression, entrepreneurship, and purposeful interactive technology. The wordmark is `ghislain`; the tagline is “I build what people use and feel.” The approved primary brand color is burgundy `#800020`. The visual direction balances editorial light and dark environments with expressive typography and meaningful interaction.
 
-## Stage 1A
+## Current implementation
 
-This stage creates a maintainable application foundation and temporary visual verification page. It does not define or implement the final homepage. No production domain, contact address, external service account, or social profile is assumed.
+The application uses the Next.js App Router, React Server Components by default, strict TypeScript, Tailwind CSS v4, semantic local fonts, light/dark section tokens, and a small token-backed UI primitive set. The existing homepage remains a temporary engineering page. The design system and module boundaries are being established before building the final public experience.
 
-## Technical baseline (proposed)
+Stage 1A and Stage 1A.1 foundations are complete. Stage 1B architecture and design system foundations are implemented. No 3D engine, backend integration, authentication, administration, or final homepage has been implemented.
 
-Next.js App Router, React, strict TypeScript, Tailwind CSS, Zod, Vitest, Testing Library, and Playwright. Current environment versions are recorded in the completion report; dependencies are declared in `package.json` and need registry installation to resolve exact versions.
+## Engineering approach
+
+Use a modular monolith and add feature modules when they own real user-facing capabilities. Keep routes server-rendered unless browser interaction requires a small Client Component. Keep UI, stories, data access, and future 3D experiences separate, while letting editorial sections choose different compositions and themes. Consult [Architecture](ARCHITECTURE.md), [Design system](DESIGN_SYSTEM.md), and [Roadmap](ROADMAP.md) for current conventions and stage boundaries.
