@@ -1,15 +1,17 @@
 # Project progress
 
-## Current status — Stage 1B
+## Current status — Stage 2A
 
-Stage 1B architecture and design system foundations are implemented and verified. The project now has documented module ownership and server/client rules, seven shared UI primitives, semantic design tokens, theme-aware sections, primitive adoption on the temporary homepage and 404 route, `.gitattributes` LF line-ending normalization, `vitest.config.mts` ESM configuration, and a future 3D boundary. No dependency was added, no 3D or backend feature was built, and no Stage 1B commit has been created yet.
+Stage 2A public site shell is implemented and verified. The `(public)` route group now wraps pages with a keyboard-accessible skip-to-content link, `SiteHeader` (`src/components/layout/site-header.tsx`), `<main id="main-content">`, and `SiteFooter` (`src/components/layout/site-footer.tsx`) as React Server Components.
 
-- `pnpm check` — passed; formatting, lint, type check, 4 Vitest files / 11 tests, and production build.
-- `pnpm test` — passed; 4 files / 11 tests with zero ESM loader warnings.
-- `pnpm test:e2e` — passed; 2 browser smoke tests across all five viewports (`1440×900`, `1366×768`, `768×1024`, `390×844`, `320×568`).
+- `pnpm check` — passed; formatting, lint, type check, 5 Vitest files / 14 tests, and production build.
+- `pnpm test` — passed; 5 files / 14 tests with zero ESM loader warnings.
+- `pnpm test:e2e` — passed; 2 browser smoke tests across all five viewports (`1440×900`, `1366×768`, `768×1024`, `390×844`, `320×568`), including skip-link keyboard navigation.
 - `pnpm audit` — passed; no known vulnerabilities reported.
-- Browser coverage confirms the primitive-backed temporary page, local font behavior, themes, contrast, reduced motion, zero horizontal overflow at five viewport sizes, and 404 keyboard navigation.
-- The worktree contains the current Stage 1B changes. No commit has been created for this stage.
+
+## Stage 1B summary
+
+Stage 1B architecture and design system foundations are complete and committed.
 
 ## Stage 1A.1 recovery and verification
 

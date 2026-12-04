@@ -5,7 +5,7 @@ import { Text } from "@/components/ui/text";
 
 export default function HomePage() {
   return (
-    <main className="home-shell">
+    <div className="home-shell">
       <Container width="wide">
         <Surface aria-labelledby="wordmark" className="home-card" role="region">
           <Text className="home-eyebrow" variant="label">
@@ -27,6 +27,6 @@ export default function HomePage() {
           </Text>
         </Surface>
       </Container>
-    </main>
+    </div>
   );
 }

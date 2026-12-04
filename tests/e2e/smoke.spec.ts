@@ -43,8 +43,13 @@ test("home renders responsively without overflow or browser errors", async ({
   await expect(page).toHaveTitle("The World of Ghislain");
   await expect(page.getByRole("heading", { name: "ghislain" })).toBeVisible();
   await expect(
-    page.getByText("I build what people use and feel."),
+    page.getByText("I build what people use and feel.").first(),
   ).toBeVisible();
+  await page.keyboard.press("Tab");
+  const skipLink = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skipLink).toBeFocused();
+  await skipLink.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
   await page.evaluate(() => document.fonts.ready);
   const fontStatus = await page.evaluate(() => ({
     heading: getComputedStyle(document.querySelector("h1")!).fontFamily,
