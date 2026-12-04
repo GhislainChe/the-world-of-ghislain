@@ -8,10 +8,11 @@ import { SiteHeader } from "@/components/layout/site-header";
 afterEach(cleanup);
 
 const EXPECTED_ANCHORS = [
-  { name: "Story", href: "/#story" },
-  { name: "Disciplines", href: "/#disciplines" },
-  { name: "Selected Work", href: "/#work" },
-  { name: "Contact", href: "/#contact" },
+  { name: "My World", href: "/#story" },
+  { name: "My Work", href: "/#work" },
+  { name: "Playground", href: "/#playground" },
+  { name: "Right Now", href: "/#now" },
+  { name: "Say Hi", href: "/#contact" },
 ] as const;
 
 describe("SiteHeader", () => {

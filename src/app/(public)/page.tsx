@@ -17,7 +17,7 @@ export default function HomePage() {
             level={1}
             variant="display"
           >
-            ghislain<span aria-hidden="true">.</span>
+            ghislain
           </Heading>
           <Text className="home-tagline">
             I build what people use and feel.

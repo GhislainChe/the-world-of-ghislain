@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 
 const PRIMARY_LINKS = [
-  { label: "Story", href: "/#story" },
-  { label: "Disciplines", href: "/#disciplines" },
-  { label: "Selected Work", href: "/#work" },
-  { label: "Contact", href: "/#contact" },
+  { label: "My World", href: "/#story" },
+  { label: "My Work", href: "/#work" },
+  { label: "Playground", href: "/#playground" },
+  { label: "Right Now", href: "/#now" },
+  { label: "Say Hi", href: "/#contact" },
 ] as const;
 
 export function SiteHeader() {
@@ -14,7 +15,7 @@ export function SiteHeader() {
     <header className="site-header">
       <Container className="site-header-inner" width="wide">
         <Link className="site-brand" href="/">
-          ghislain<span aria-hidden="true">.</span>
+          ghislain
         </Link>
         <nav aria-label="Primary" className="site-nav">
           <ul className="site-nav-list">

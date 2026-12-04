@@ -5,10 +5,11 @@ import { Divider } from "@/components/ui/divider";
 import { Text } from "@/components/ui/text";
 
 const FOOTER_LINKS = [
-  { label: "Story", href: "/#story" },
-  { label: "Disciplines", href: "/#disciplines" },
-  { label: "Selected Work", href: "/#work" },
-  { label: "Contact", href: "/#contact" },
+  { label: "My World", href: "/#story" },
+  { label: "My Work", href: "/#work" },
+  { label: "Playground", href: "/#playground" },
+  { label: "Right Now", href: "/#now" },
+  { label: "Say Hi", href: "/#contact" },
 ] as const;
 
 export function SiteFooter() {
@@ -18,9 +19,7 @@ export function SiteFooter() {
       <Container className="site-footer-inner" width="wide">
         <div className="site-footer-grid">
           <div className="site-footer-identity">
-            <p className="site-footer-wordmark">
-              ghislain<span aria-hidden="true">.</span>
-            </p>
+            <p className="site-footer-wordmark">ghislain</p>
             <Text variant="supporting">I build what people use and feel.</Text>
           </div>
           <nav aria-label="Footer" className="site-footer-nav">

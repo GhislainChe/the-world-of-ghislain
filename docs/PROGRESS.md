@@ -1,13 +1,17 @@
 # Project progress
 
-## Current status — Stage 2A
+## Current status — Stage 2B
 
-Stage 2A public site shell is implemented and verified. The `(public)` route group now wraps pages with a keyboard-accessible skip-to-content link, `SiteHeader` (`src/components/layout/site-header.tsx`), `<main id="main-content">`, and `SiteFooter` (`src/components/layout/site-footer.tsx`) as React Server Components.
+Stage 2B (Revised) is implemented and verified. The `ghislain` wordmark is refined (lowercase, no trailing dot) across `SiteHeader`, `SiteFooter`, and `HomePage`, navigation links match the personal sitemap (`My World`, `My Work`, `Playground`, `Right Now`, `Say Hi`), and `src/features/home/` provides a Zod-validated, first-person 9-scene content data layer.
 
-- `pnpm check` — passed; formatting, lint, type check, 5 Vitest files / 14 tests, and production build.
-- `pnpm test` — passed; 5 files / 14 tests with zero ESM loader warnings.
+- `pnpm check` — passed; formatting, lint, type check, 6 Vitest files / 18 tests, and production build.
+- `pnpm test` — passed; 6 files / 18 tests with zero ESM loader warnings.
 - `pnpm test:e2e` — passed; 2 browser smoke tests across all five viewports (`1440×900`, `1366×768`, `768×1024`, `390×844`, `320×568`), including skip-link keyboard navigation.
 - `pnpm audit` — passed; no known vulnerabilities reported.
+
+## Stage 2A summary
+
+Stage 2A public site shell (`(public)/layout.tsx`, `SiteHeader`, `SiteFooter`, and skip-to-content navigation) is complete and committed.
 
 ## Stage 1B summary
 
